@@ -12,25 +12,25 @@ Download the PBA for a [BIOS](https://github.com/Drive-Trust-Alliance/exec/blob/
 
 **Optional but highly recommended:**
 
-[Test the PBA on your machine](https://github.com/Drive-Trust-Alliance/sedutil/wiki/Test-the-PBA)
+[Test the PBA on your machine](../wiki/Test-the-PBA)
 
-[Prepare and test the rescue image](https://github.com/Drive-Trust-Alliance/sedutil/wiki/Test-the-Rescue-system)
+[Prepare and test the rescue image](../wiki/Test-the-Rescue-system)
 
  
 
 **Set up the Drive:**
 
     gunzip the PBA  (Windows users will need to use 7-zip)
-    sedutil-cli  -–initialsetup <password> <drive>
+    sedutil-cli  --initialsetup <password> <drive>
 
 If the drive is a boot drive:
 
-    sedutil-cli –-loadPBAimage <password> <pbafilename>  <drive>
-    sedutil-cli –-setMBREnable on <password> <drive>
+    sedutil-cli --loadPBAimage <password> <pbafilename>  <drive>
+    sedutil-cli --setMBREnable on <password> <drive>
 
 **Enable locking:**
 
-    sedutil-cli –-enableLockingRange 0 <password> <drive>
+    sedutil-cli --enableLockingRange 0 <password> <drive>
 
 **<drive> = \\.\PhysicalDrive? on windows and /dev/sd? on Linux
 
@@ -38,11 +38,11 @@ Power off the computer to lock the drive.  Power the computer on. The PBA should
 
 **If you want to turn off Locking and the PBA:**
 
-    sedutil-cli -–disableLockingRange 0 <password> <drive>  
-    sedutil-cli –-setMBREnable off <password> <drive>
+    sedutil-cli --disableLockingRange 0 <password> <drive>  
+    sedutil-cli --setMBREnable off <password> <drive>
 
   You can re-enable locking and the PBA using this command sequence  
 
-    sedutil-cli -–enableLockingRange 0 <password> <drive>    
-    sedutil-cli –-setMBRDone on <password> <drive>  
+    sedutil-cli --enableLockingRange 0 <password> <drive>    
+    sedutil-cli --setMBRDone on <password> <drive>  
     sedutil-cli –-setMBREnable on <password> <drive>
