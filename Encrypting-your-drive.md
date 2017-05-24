@@ -16,7 +16,12 @@ Download the PBA for a [BIOS](https://github.com/Drive-Trust-Alliance/exec/blob/
 
 [Prepare and test the rescue image](../wiki/Test-the-Rescue-system)
 
- 
+**Determine the drive device file:**
+
+You can often scan and detect the drives using `sedutil-cli --scan`.
+
+- on Windows <drive> is \\.\PhysicalDrive?, such as \\.\PhysicalDrive1, but the number may differ.
+- on Linux and on the sedutil Rescue image it is something like /dev/sd? or /dev/nvme? - often /dev/sda or /dev/nvme0n1, but this may differ as well just like on Windows, depending on how many storage devices you have on your system.
 
 **Set up the Drive:**
 
@@ -31,8 +36,6 @@ If the drive is a boot drive:
 **Enable locking:**
 
     sedutil-cli --enableLockingRange 0 <password> <drive>
-
-**<drive> = \\.\PhysicalDrive? on windows and /dev/sd? on Linux
 
 Power off the computer to lock the drive.  Power the computer on. The PBA should ask for your password, unlock the drive and chain-load the real OS on the drive you booted from.
 
