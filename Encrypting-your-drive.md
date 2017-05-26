@@ -40,10 +40,16 @@ Extract the PBA image file using gunzip, Windows users may use 7-zip for this.
 
     sedutil-cli --enableLockingRange 0 <password> <drive>
 
-And that's it.
-
 The drive will be unlocked until the next reboot, you can power off the computer to lock the drive. 
-Power the computer back on. The PBA should ask for your password, unlock the drive and chain-load the real OS previously installed on the drive you booted from.
+Power the computer back on. 
+
+**UEFI boot configuration (needed for UEFI systems)**
+
+On UEFI systems the boot configuration may need to be updated in order to correctly load the PBA. The symptom is that the PBA fails to boot and lands the user into a bootloader menu instead of asking for the drive password like it did when it was tested.
+
+In order to fix this, you need to add a new UEFI boot option while the drive is locked, which can be done from the system setup menu (most people may still call this BIOS). This also must be the first UEFI boot option, and you should also keep the existing UEFI boot option which would load the OS from the drive once it's unlocked.
+
+If everything is set up correctly, the PBA should ask for your password, unlock the drive, reboot and remove UEFI should load the OS installed on the drive using the second boot option since the PBA will no longer be available and its UEFI option will silently fail.
 
 **If you ever want to turn off Locking and the PBA:**
 
