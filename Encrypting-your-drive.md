@@ -49,7 +49,7 @@ On UEFI systems the boot configuration may need to be updated in order to correc
 
 In order to fix this, you need to add a new UEFI boot option while the drive is locked, which can be done from the system setup menu (most people may still call this BIOS). This also must be the first UEFI boot option, and you should also keep the existing UEFI boot option which would load the OS from the drive once it's unlocked.
 
-If everything is set up correctly, the PBA should ask for your password, unlock the drive, reboot and remove UEFI should load the OS installed on the drive using the second boot option since the PBA will no longer be available and its UEFI option will silently fail.
+If everything is set up correctly, the PBA should ask for your password, unlock the drive, reboot the computer and UEFI should load the OS installed on the drive using the second boot option since the PBA will no longer be available on the unlocked drive and its UEFI option will silently fail through.
 
 **If you ever want to turn off Locking and the PBA:**
 
