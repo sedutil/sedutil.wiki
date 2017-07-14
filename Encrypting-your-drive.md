@@ -1,20 +1,45 @@
 
-**Warning**  
-See the [Remove OPAL](https://github.com/Drive-Trust-Alliance/sedutil/wiki/Remove-OPAL) page for instructions on returning the drive to a non-OPAL managed state.  If you just want to turn off the locking and PBA see the steps at the end of this page.
+# Warning
 
- 
+See the [Remove OPAL](../wiki/Remove-OPAL) page for instructions on returning the drive to a non-OPAL managed state.  If you just want to turn off the locking and PBA see the steps at the end of this page.
 
-Download the host program for [Windows](https://github.com/Drive-Trust-Alliance/exec/blob/master/sedutil_WIN.zip?raw=true) or [Linux](https://github.com/Drive-Trust-Alliance/exec/blob/master/sedutil_LINUX.tgz?raw=true)
+# Preparation
 
-Download the PBA for a [BIOS](https://github.com/Drive-Trust-Alliance/exec/blob/master/LINUXPBARelease.img.gz?raw=true) or [64bit UEFI](https://github.com/Drive-Trust-Alliance/exec/blob/master/UEFI64_Release.img.gz?raw=true) machine (UEFI support currently requires that Secure Boot be turned off.)
+## Obtaining sedutil Binaries
 
- 
+Currently you have to build this version of sedutil on Linux. See [building sedutil](../wiki/Building-sedutil).
 
-**Optional but highly recommended:**
+In the `sedutil/dist` directory you will find the host management program `sedutil-cli`.
+
+In the `sedutil/dist/images` directory you will find PBAs - bootable disk images for pre-boot authentication:
+
+* The **Release** image is designed to be uploaded to your boot drive's shadow MBR (but can be also flashed to a USB stick for testing). It will ask for an unlocking password at boot time, then unlocks each OPAL disk for which the password matches, then initiates a reboot to the regular operating system.
+
+* The **Debug** image can be flashed to a USB stick for testing. It works similarly to the Release image, but displays some progress information and waits until the RETURN key is pressed (several times). Finally, it will offer a root login (no password required).
+
+* The **Rescue** image can be flashed to a USB stick for testing and recovery. After booting, it drops into a root shell where `sedutil-cli` as well as PBA images are available.
+
+## Configuring the Linux Kernel for ATA Trusted Commands (TPM commands)
+
+To use `sedutil-cli`, the Linux kernel must be configured to pass ATA trusted commands to the device. On Ubuntu 16.04 LTS:
+
+1. Add `libata.allow_tpm=1` to `GRUB_CMDLINE_LINUX_DEFAULT` in `/etc/default/grub`
+1. Run update-grub
+1. Reboot.
+
+## System Setup (BIOS Settings)
+
+* The PBA UEFI images require that secure boot be turned off.
+
+* The Rescue image boots via BIOS (not UEFI), so make sure the Compatibility Support Module (CSM) is enabled in BIOS settings.
+
+# Testing (optional, but recommended)
 
 [Test the PBA on your machine](../wiki/Test-the-PBA)
 
 [Prepare and test the rescue image](../wiki/Test-the-Rescue-system)
+
+# Setting Up The Drive
 
 **Determine the drive device file:**
 
@@ -31,8 +56,6 @@ Make sure to reuse this password for the subsequent steps and try to remember it
 
 If the drive is a boot drive you need to set up PBA on it to be able to boot your OS:
 
-Extract the PBA image file using gunzip, Windows users may use 7-zip for this.
-
     sedutil-cli --loadPBAimage <password> <pbafilename>  <drive>
     sedutil-cli --setMBREnable on <password> <drive>
 
@@ -40,8 +63,10 @@ Extract the PBA image file using gunzip, Windows users may use 7-zip for this.
 
     sedutil-cli --enableLockingRange 0 <password> <drive>
 
-The drive will be unlocked until the next reboot, you can power off the computer to lock the drive. 
-Power the computer back on. 
+The drive will be unlocked until the next reboot, you can power off the computer to lock the drive.
+Power the computer back on.
+
+# Additional Information
 
 **UEFI boot configuration (needed for UEFI systems)**
 
@@ -53,11 +78,11 @@ If everything is set up correctly, the PBA should ask for your password, unlock 
 
 **If you ever want to turn off Locking and the PBA:**
 
-    sedutil-cli --disableLockingRange 0 <password> <drive>  
+    sedutil-cli --disableLockingRange 0 <password> <drive>
     sedutil-cli --setMBREnable off <password> <drive>
 
 You can still re-enable locking and the PBA later using this command sequence:
 
-    sedutil-cli --enableLockingRange 0 <password> <drive>    
-    sedutil-cli --setMBRDone on <password> <drive>  
+    sedutil-cli --enableLockingRange 0 <password> <drive>
+    sedutil-cli --setMBRDone on <password> <drive>
     sedutil-cli –-setMBREnable on <password> <drive>
