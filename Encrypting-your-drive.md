@@ -11,11 +11,11 @@ Currently you have to build this version of sedutil on Linux. See [building sedu
 
 In the `sedutil/dist` directory you will find the host management program `sedutil-cli`.
 
-In the `sedutil/dist/images` directory you will find PBAs - bootable disk images for pre-boot authentication:
+In the `sedutil/dist/images` directory you will find bootable disk images for pre-boot authentication (PBA) and a Rescue image:
 
-* The **Release** image is designed to be uploaded to your boot drive's shadow MBR (but can be also flashed to a USB stick for testing). It will ask for an unlocking password at boot time, then unlocks each OPAL disk for which the password matches, then initiates a reboot to the regular operating system.
+* The **Release** PBA image is designed to be uploaded to your boot drive's shadow MBR (but can be also flashed to a USB stick for testing). It will ask for an unlocking password at boot time, then unlocks each OPAL disk for which the password matches, then initiates a reboot to the regular operating system.
 
-* The **Debug** image can be flashed to a USB stick for testing. It works similarly to the Release image, but displays some progress information and waits until the RETURN key is pressed (several times). Finally, it will offer a root login (no password required).
+* The **Debug** PBA image can be flashed to a USB stick for testing. It works similarly to the Release image, but displays some progress information and waits until the RETURN key is pressed (several times). Finally, it will offer a root login (no password required).
 
 * The **Rescue** image can be flashed to a USB stick for testing and recovery. After booting, it drops into a root shell where `sedutil-cli` as well as PBA images are available.
 
